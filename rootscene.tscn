@@ -1,0 +1,146 @@
+[gd_scene load_steps=18 format=4 uid="uid://bmqok5phuup25"]
+
+[ext_resource type="Script" uid="uid://mq260vxlek18" path="res://character_body_2d.gd" id="1_djgh4"]
+[ext_resource type="Texture2D" uid="uid://ckspoua5mwt30" path="res://assets/fal.png" id="2_pma7i"]
+[ext_resource type="Texture2D" uid="uid://ng4g0dgb0jxi" path="res://assets/életek.png" id="3_8ddxa"]
+[ext_resource type="Script" uid="uid://ds7lieur5cmci" path="res://tile_map_layer.gd" id="3_pmh5l"]
+[ext_resource type="Texture2D" uid="uid://bv38rmqmm5kvh" path="res://Sprite-0002.png" id="4_tc213"]
+[ext_resource type="Script" uid="uid://c1qlqdpw7bbhh" path="res://area_2d.gd" id="5_tc213"]
+[ext_resource type="Texture2D" uid="uid://bingmsfed34mt" path="res://assets/lever.png" id="6_8ddxa"]
+[ext_resource type="Script" uid="uid://d0326epva1otf" path="res://area_2d_2.gd" id="8_4ykmw"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ajgoh"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8ddxa"]
+texture = ExtResource("2_pma7i")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+2:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_djgh4"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_8ddxa")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tc213"]
+size = Vector2(40, 174)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4ykmw"]
+size = Vector2(34.6667, 33)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_034xy"]
+atlas = ExtResource("6_8ddxa")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oqwg"]
+atlas = ExtResource("6_8ddxa")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_w3ynr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_034xy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7oqwg")
+}],
+"loop": false,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_034xy"]
+size = Vector2(733.667, 20)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+scale = Vector2(3, 3)
+script = ExtResource("1_djgh4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+shape = SubResource("RectangleShape2D_ajgoh")
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D"]
+position = Vector2(-2.38419e-07, -2.38419e-07)
+scale = Vector2(0.625, 0.625)
+texture = ExtResource("4_tc213")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CharacterBody2D"]
+
+[node name="TextureRect" type="TextureRect" parent="CharacterBody2D/CanvasLayer"]
+offset_right = 32.0
+offset_bottom = 32.0
+texture = ExtResource("3_8ddxa")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="CharacterBody2D/CanvasLayer"]
+offset_left = 7.0
+offset_top = 34.0
+offset_right = 164.0
+offset_bottom = 150.0
+text = "Interact with E 
+Restart with R"
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="CharacterBody2D/CanvasLayer"]
+visible = false
+offset_left = 576.0
+offset_top = 64.0
+offset_right = 812.0
+offset_bottom = 104.0
+bbcode_enabled = true
+text = "[color=red] You don't have any more lives"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 1
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(1, 0)
+scale = Vector2(3, 3)
+tile_map_data = PackedByteArray("AAD//wEAAAAAAAAAAAABAAEAAAAAAAAAABAAAAEAAAABAAAAAAADAAEAAAAAAAAAAAAEAAEAAAAAAAAAAAAFAAEAAAAAAAAAAAAFAAAAAAAAAAAAAAAGAAEAAAAAAAAAAAAGAAAAAAAAAAAAAAAGAP//AAAAAAAAAAAIAAAAAAAAAAAAAAAJAAAAAAAAAAAAAAAIAAEAAAAAAAAAAAAJAAEAAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_djgh4")
+script = ExtResource("3_pmh5l")
+
+[node name="kar" type="Area2D" parent="TileMapLayer"]
+script = ExtResource("5_tc213")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TileMapLayer/kar"]
+position = Vector2(-0.333333, 0)
+scale = Vector2(0.333333, 0.333333)
+
+[node name="ColorRect" type="ColorRect" parent="TileMapLayer/kar/StaticBody2D"]
+offset_left = 145.0
+offset_top = -91.0
+offset_right = 185.0
+offset_bottom = 83.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/kar/StaticBody2D"]
+position = Vector2(165, -4)
+shape = SubResource("RectangleShape2D_tc213")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/kar"]
+position = Vector2(4, 6.5)
+shape = SubResource("RectangleShape2D_4ykmw")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TileMapLayer/kar"]
+position = Vector2(2.33333, 1.66667)
+sprite_frames = SubResource("SpriteFrames_w3ynr")
+frame_progress = 0.755191
+
+[node name="Area2D2" type="Area2D" parent="TileMapLayer"]
+script = ExtResource("8_4ykmw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/Area2D2"]
+position = Vector2(265.167, 147)
+shape = SubResource("RectangleShape2D_034xy")
+
+[connection signal="body_entered" from="TileMapLayer/kar" to="TileMapLayer/kar" method="_on_body_entered"]
+[connection signal="body_exited" from="TileMapLayer/kar" to="TileMapLayer/kar" method="_on_body_exited"]
+[connection signal="body_entered" from="TileMapLayer/Area2D2" to="TileMapLayer/Area2D2" method="_on_body_entered"]
